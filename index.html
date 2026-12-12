@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indie Developer | Sky Ecosystem</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #09090b;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-card-hover: rgba(255, 255, 255, 0.06);
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --accent-cyan: #00E5A0;
+            --accent-purple: #7C5CFF;
+            --accent-red: #ff4757;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 229, 160, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(124, 92, 255, 0.08), transparent 25%);
+            background-attachment: fixed;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--bg-card-hover); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan); }
+
+        h1, h2, h3 { font-weight: 800; line-height: 1.2; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .mono { font-family: 'Fira Code', monospace; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section { padding: 100px 0; scroll-margin-top: 80px; }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            padding: 20px 0;
+            background: rgba(9, 9, 11, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Fira Code', monospace;
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--accent-cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .nav-links a:hover { color: var(--text-main); }
+
+        .lang-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Fira Code', monospace;
+            font-weight: 600;
+            display: flex;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .lang-toggle:hover { border-color: var(--accent-cyan); }
+        .lang-toggle span.active { color: var(--accent-cyan); }
+        .lang-toggle span.inactive { color: var(--text-muted); opacity: 0.5; }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+        }
+
+        .hero-content { max-width: 800px; }
+
+        .badges-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid;
+        }
+
+        .badge-role {
+            background: rgba(0, 229, 160, 0.1);
+            color: var(--accent-cyan);
+            border-color: rgba(0, 229, 160, 0.2);
+        }
+
+        .badge-zero {
+            background: rgba(124, 92, 255, 0.1);
+            color: var(--accent-purple);
+            border-color: rgba(124, 92, 255, 0.2);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent-cyan);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(0, 229, 160, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (min-width: 900px) {
+            .about-grid { grid-template-columns: 3fr 2fr; }
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .about-text p:last-child { margin-bottom: 0; }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0, 229, 160, 0.1), rgba(124, 92, 255, 0.1));
+            border: 1px solid rgba(0, 229, 160, 0.3);
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '0₽';
+            position: absolute;
+            top: -20px; right: -10px;
+            font-size: 8rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.03);
+            font-family: 'Fira Code', monospace;
+            transform: rotate(-10deg);
+        }
+
+        .highlight-box h3 {
+            color: var(--accent-cyan);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight-box p {
+            color: var(--text-main);
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Projects Grid */
+        .section-header { margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 16px; }
+        .section-header p { color: var(--text-muted); font-size: 1.1rem; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-active { background: rgba(0, 229, 160, 0.1); color: var(--accent-cyan); }
+        .status-maintenance { background: rgba(255, 71, 87, 0.1); color: var(--accent-red); }
+
+        /* Стили для скриншотов проектов */
+        .project-img-wrapper {
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #000;
+            position: relative;
+        }
+
+        .project-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+            opacity: 0.85; /* Чуть приглушаем, чтобы не перебивала текст */
+        }
+
+        .card:hover .project-img {
+            transform: scale(1.03);
+            opacity: 1;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+            color: var(--text-muted);
+            font-family: 'Fira Code', monospace;
+        }
+
+        .card-links {
+            display: flex;
+            gap: 16px;
+            margin-top: auto;
+        }
+
+        .card-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-links a:hover { color: #fff; }
+
+        /* Animations */
+        .fade-in { transition: opacity 0.8s ease, transform 0.8s ease; }
+        .js-hidden { opacity: 0; transform: translateY(30px); }
+
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .grid-big { grid-template-columns: 1fr; }
+        @media (min-width: 900px) {
+            .grid-big { grid-template-columns: 1fr 1fr; }
+            .card.span-2 {
+                grid-column: span 2;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+                align-items: center;
+            }
+            .card.span-2 .card-desc { margin-bottom: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">Sky.Ecosystem</a>
+            <div class="nav-links">
+                <a href="#projects" data-i18n="nav_projects">Проекты</a>
+                <a href="#about" data-i18n="nav_about">Обо мне</a>
+                <button class="lang-toggle" id="langToggle" onclick="toggleLanguage()">
+                    <span id="lang-ru" class="active">RU</span> / <span id="lang-en" class="inactive">EN</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero container" id="home">
+        <div class="hero-content fade-in">
+            <div class="badges-wrapper">
+                <div class="badge badge-role mono" data-i18n="hero_badge_role">Fullstack Indie Developer</div>
+                <div class="badge badge-zero mono" data-i18n="hero_badge_zero">0₽ бюджета</div>
+            </div>
+            <h1 data-i18n="hero_title">Строю независимую <br><span class="gradient-text">технологическую экосистему</span></h1>
+            <p data-i18n="hero_desc">Пишу на Python, JavaScript, HTML5 и собственном языке SkyForge. Создаю инструменты, которые решают реальные проблемы, не боятся блокировок и работают на благо пользователей в РФ.</p>
+            <a href="#projects" class="btn btn-primary" data-i18n="hero_btn">Смотреть проекты ↓</a>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container">
+        <div class="section-header fade-in">
+            <h2 class="mono" data-i18n="about_title">// Обо мне</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-text fade-in">
+                <p data-i18n="about_p1">Я увлёкся программированием около 2–3 лет назад. За это время прошёл путь от первых скриптов до собственного языка программирования, зашифрованной экосистемы и проектов, среди которых я нашёл себя.</p>
+                <p data-i18n="about_p2">Я живу в России, и оттуда родом. Поняв, что я могу делать проекты сам, я приступил к работе. Но вот незадача — денег то у меня нет. Тогда через костыли, искав бесплатные варианты, я создал 1 проект, потом 2, а дальше меня было уже не остановить.</p>
+            </div>
+            <div class="highlight-box fade-in" style="transition-delay: 100ms;">
+                <h3 data-i18n="about_highlight_title">100% Bootstrap</h3>
+                <p data-i18n="about_highlight_desc">Все эти проекты были сделаны без вложений. Я не потратил ни одной копейки — всё сделано абсолютно бесплатно благодаря энтузиазму, открытому коду и бесплатным хостингам.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="container">
+        <div class="section-header fade-in">
+            <h2 class="mono" data-i18n="projects_title">// Экосистема проектов</h2>
+            <p data-i18n="projects_desc">От собственного языка программирования до отказоустойчивых сервисов.</p>
+        </div>
+
+        <div class="grid grid-big">
+            <!-- SKYFORGE -->
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h3>SkyForge</h3>
+                    <span class="status-badge status-active" data-i18n="status_active">Active</span>
+                </div>
+                <!-- СКРИНШОТ -->
+                <div class="project-img-wrapper">
+                    <img src="skyforge.png" class="project-img" alt="SkyForge Interface">
+                </div>
+                <p class="card-desc" data-i18n="proj_skyforge_desc">Собственный язык программирования с русскоязычным синтаксисом. Написан собственный лексер, парсер и интерпретатор. Транспилируется в Python AST, что дает ускорение до 130x. Включает ООП, async/await, Python-мост и веб-фреймворк.</p>
+                <div class="card-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Interpreter</span>
+                    <span class="tag">Lexer/Parser</span>
+                </div>
+                <div class="card-links">
+                    <a href="https://skyforge-docs.onrender.com/" target="_blank">Website ↗</a>
+                    <a href="https://skyforge-docs.onrender.com/faq" target="_blank">FAQ ↗</a>
+                    <a href="https://github.com/skytech-alt/SkyForge-Docs" target="_blank">GitHub ↗</a>
+                </div>
+            </div>
+
+            <!-- SKYCITADEL -->
+            <div class="card fade-in" style="transition-delay: 100ms;">
+                <div class="card-header">
+                    <h3>SkyCitadel</h3>
+                    <span class="status-badge status-maintenance" data-i18n="status_maintenance">Maintenance</span>
+                </div>
+                <!-- СКРИНШОТ -->
+                <div class="project-img-wrapper">
+                    <img src="https://placehold.co/800x450/18181b/7C5CFF?text=SkyCitadel+Screenshot" class="project-img" alt="SkyCitadel Interface">
+                </div>
+                <p class="card-desc" data-i18n="proj_skycitadel_desc">Отказоустойчивая зашифрованная экосистема (мессенджер, соцсеть, карты). AES-256-GCM шифрование прямо в браузере, WebRTC P2P звонки. Сервер хранит только зашифрованные блобы. Проект успешно противостоял блокировкам РКН.</p>
+                <div class="card-tags">
+                    <span class="tag">AES-256-GCM</span>
+                    <span class="tag">WebRTC</span>
+                    <span class="tag">Anti-RKN</span>
+                </div>
+                <div class="card-links">
+                    <a href="https://skycitadel.onrender.com" target="_blank">Website ↗</a>
+                    <a href="https://github.com/SkyMonder/SkyCitadel" target="_blank">GitHub ↗</a>
+                </div>
+            </div>
+
+            <!-- SKYPACKAGES -->
+            <div class="card span-2 fade-in">
+                <div>
+                    <div class="card-header">
+                        <h3>SkyPackages</h3>
+                        <span class="status-badge status-active" data-i18n="status_active">Active</span>
+                    </div>
+                    <p class="card-desc" data-i18n="proj_skypackages_desc">Кросс-экосистемный проект: 100 уникальных пакетов с единым API для Python, JavaScript и SkyForge. Валидация ИНН, СНИЛС, работа с ГОСТ, криптография и утилиты. Релизы полностью автоматизированы через CI/CD.</p>
+                    <div class="card-tags">
+                        <span class="tag">JS</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">CI/CD</span>
+                        <span class="tag">Automation</span>
+                    </div>
+                    <div class="card-links" style="margin-top: 30px;">
+                        <a href="https://skypackages.onrender.com" target="_blank">Website ↗</a>
+                        <a href="https://github.com/skytech-alt/SkyPackages" target="_blank">GitHub ↗</a>
+                    </div>
+                </div>
+                <div>
+                    <!-- СКРИНШОТ ВМЕСТО КОДА -->
+                    <div class="project-img-wrapper" style="margin-bottom: 0;">
+                        <img src="https://placehold.co/800x450/18181b/00E5A0?text=SkyPackages+Dashboard" class="project-img" alt="SkyPackages Interface">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header fade-in" style="margin-top: 80px;">
+            <h2 class="mono" data-i18n="apps_title">// Прикладные решения</h2>
+            <p data-i18n="apps_desc">Инструменты, решающие конкретные задачи.</p>
+        </div>
+
+        <div class="grid">
+            <!-- FINT -->
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h3>Финт / Fint</h3>
+                </div>
+                <!-- СКРИНШОТ -->
+                <div class="project-img-wrapper">
+                    <img src="https://placehold.co/600x340/18181b/f4f4f5?text=Fint+App" class="project-img" alt="Fint App">
+                </div>
+                <p class="card-desc" data-i18n="proj_fint_desc">Десктопное приложение для Windows (написано на SkyForge). Позволяет фиксировать расходы, вести бюджет, смотреть статистику и экспортировать данные в CSV. Вес приложения всего 15 МБ.</p>
+                <div class="card-tags">
+                    <span class="tag">Windows</span>
+                    <span class="tag">SkyForge</span>
+                    <span class="tag">SQLite</span>
+                </div>
+                <div class="card-links">
+                    <a href="http://fint.cc.cd" target="_blank">Website ↗</a>
+                    <a href="https://github.com/skytech-alt/Fint" target="_blank">GitHub ↗</a>
+                </div>
+            </div>
+
+            <!-- TSZH DESK -->
+            <div class="card fade-in" style="transition-delay: 100ms;">
+                <div class="card-header">
+                    <h3>ТСЖ Деск / HOA Desk</h3>
+                </div>
+                <!-- СКРИНШОТ -->
+                <div class="project-img-wrapper">
+                    <img src="https://placehold.co/600x340/18181b/00E5A0?text=TSZH+Desk" class="project-img" alt="TSZH Desk">
+                </div>
+                <p class="card-desc" data-i18n="proj_tszh_desc">Собственная экосистема для руководителей ТСЖ. Автоматизация сборов, прозрачная статистика и генератор документов (например, при отключении воды) за пару кликов.</p>
+                <div class="card-tags">
+                    <span class="tag">B2G</span>
+                    <span class="tag">Automation</span>
+                    <span class="tag">Web</span>
+                </div>
+                <div class="card-links">
+                    <a href="https://tszh-desk.us.ci" target="_blank">Website ↗</a>
+                    <a href="https://github.com/skytech-alt/tszh-desk" target="_blank">GitHub ↗</a>
+                </div>
+            </div>
+
+            <!-- SKYPING -->
+            <div class="card fade-in" style="transition-delay: 200ms;">
+                <div class="card-header">
+                    <h3>SkyPing</h3>
+                </div>
+                <!-- СКРИНШОТ -->
+                <div class="project-img-wrapper">
+                    <img src="https://placehold.co/600x340/18181b/7C5CFF?text=SkyPing+Status" class="project-img" alt="SkyPing Status">
+                </div>
+                <p class="card-desc" data-i18n="proj_skyping_desc">Детектор доступности сервисов. Мониторинг статуса российских платформ и собственных проектов (SkyForge, ТСЖ Деск и др.). Прозрачная история инцидентов и uptime.</p>
+                <div class="card-tags">
+                    <span class="tag">Monitoring</span>
+                    <span class="tag">Infra</span>
+                </div>
+                <div class="card-links">
+                    <a href="https://skytech-alt.github.io/SkyPing/" target="_blank">Website ↗</a>
+                    <a href="https://github.com/skytech-alt/SkyPing" target="_blank">GitHub ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="container fade-in">
+        <p data-i18n="footer_text">© 2024 Indie Developer. Построено на чистом коде и энтузиазме. 0₽ инвестиций.</p>
+    </footer>
+
+    <!-- JS ДЛЯ АНИМАЦИЙ И ПЕРЕВОДА -->
+    <script>
+        // --- БАЗА ПЕРЕВОДОВ ---
+        const translations = {
+            ru: {
+                nav_projects: "Проекты", nav_about: "Обо мне",
+                hero_badge_role: "Fullstack Indie Developer", hero_badge_zero: "0₽ бюджета",
+                hero_title: "Строю независимую <br><span class='gradient-text'>технологическую экосистему</span>",
+                hero_desc: "Пишу на Python, JavaScript, HTML5 и собственном языке SkyForge. Создаю инструменты, которые решают реальные проблемы, не боятся блокировок и работают на благо пользователей в РФ.",
+                hero_btn: "Смотреть проекты ↓",
+                about_title: "// Обо мне",
+                about_p1: "Я увлёкся программированием около 2–3 лет назад. За это время прошёл путь от первых скриптов до собственного языка программирования, зашифрованной экосистемы и проектов, среди которых я нашёл себя.",
+                about_p2: "Я живу в России, и оттуда родом. Поняв, что я могу делать проекты сам, я приступил к работе. Но вот незадача — денег то у меня нет. Тогда через костыли, искав бесплатные варианты, я создал 1 проект, потом 2, а дальше меня было уже не остановить.",
+                about_highlight_title: "100% Bootstrap",
+                about_highlight_desc: "Все эти проекты были сделаны без вложений. Я не потратил ни одной копейки — всё сделано абсолютно бесплатно благодаря энтузиазму, открытому коду и бесплатным хостингам.",
+                projects_title: "// Экосистема проектов", projects_desc: "От собственного языка программирования до отказоустойчивых сервисов.",
+                status_active: "Active", status_maintenance: "Maintenance",
+                proj_skyforge_desc: "Собственный язык программирования с русскоязычным синтаксисом. Написан собственный лексер, парсер и интерпретатор. Транспилируется в Python AST, что дает ускорение до 130x. Включает ООП, async/await, Python-мост и веб-фреймворк.",
+                proj_skycitadel_desc: "Отказоустойчивая зашифрованная экосистема (мессенджер, соцсеть, карты). AES-256-GCM шифрование прямо в браузере, WebRTC P2P звонки. Сервер хранит только зашифрованные блобы. Проект успешно противостоял блокировкам РКН.",
+                proj_skypackages_desc: "Кросс-экосистемный проект: 100 уникальных пакетов с единым API для Python, JavaScript и SkyForge. Валидация ИНН, СНИЛС, работа с ГОСТ, криптография и утилиты. Релизы полностью автоматизированы через CI/CD.",
+                apps_title: "// Прикладные решения", apps_desc: "Инструменты, решающие конкретные задачи.",
+                proj_fint_desc: "Десктопное приложение для Windows (написано на SkyForge). Позволяет фиксировать расходы, вести бюджет, смотреть статистику и экспортировать данные в CSV. Вес приложения всего 15 МБ.",
+                proj_tszh_desc: "Собственная экосистема для руководителей ТСЖ. Автоматизация сборов, прозрачная статистика и генератор документов (например, при отключении воды) за пару кликов.",
+                proj_skyping_desc: "Детектор доступности сервисов. Мониторинг статуса российских платформ и собственных проектов (SkyForge, ТСЖ Деск и др.). Прозрачная история инцидентов и uptime.",
+                footer_text: "© 2024 Indie Developer. Построено на чистом коде и энтузиазме. 0₽ инвестиций."
+            },
+            en: {
+                nav_projects: "Projects", nav_about: "About Me",
+                hero_badge_role: "Fullstack Indie Developer", hero_badge_zero: "$0 Budget",
+                hero_title: "Building an independent <br><span class='gradient-text'>tech ecosystem</span>",
+                hero_desc: "Writing in Python, JavaScript, HTML5, and my own language SkyForge. Creating tools that solve real problems, resist censorship, and serve users in Russia.",
+                hero_btn: "View Projects ↓",
+                about_title: "// About Me",
+                about_p1: "I got into programming about 2-3 years ago. During this time, I've gone from writing my first scripts to building my own programming language, an encrypted ecosystem, and projects where I truly found myself.",
+                about_p2: "I live in Russia and was born here. Realizing I could build projects on my own, I got to work. But there was a catch—I had no money. So, using workarounds and searching for free alternatives, I created one project, then two, and after that, there was no stopping me.",
+                about_highlight_title: "100% Bootstrapped",
+                about_highlight_desc: "All these projects were built with zero investments. I haven't spent a single penny—everything is done absolutely for free thanks to enthusiasm, open source, and free hosting.",
+                projects_title: "// Project Ecosystem", projects_desc: "From a custom programming language to fault-tolerant services.",
+                status_active: "Active", status_maintenance: "Maintenance",
+                proj_skyforge_desc: "Custom programming language with Russian syntax. Built my own lexer, parser, and interpreter. Transpiles to Python AST for up to 130x speedup. Includes OOP, async/await, Python bridge, and a web framework.",
+                proj_skycitadel_desc: "Fault-tolerant encrypted ecosystem (messenger, social network, maps). AES-256-GCM encryption right in the browser, WebRTC P2P calls. The server stores only encrypted blobs. Successfully resisted Roskomnadzor (RKN) blocks.",
+                proj_skypackages_desc: "Cross-ecosystem project: 100 unique packages with a unified API for Python, JavaScript, and SkyForge. Russian document validation (INN, SNILS), GOST standards, cryptography, and utilities. Releases fully automated via CI/CD.",
+                apps_title: "// Applied Solutions", apps_desc: "Tools that solve specific problems.",
+                proj_fint_desc: "Windows desktop app (written in SkyForge). Track expenses, manage budgets, view statistics, and export to CSV. The app is just 15 MB in size.",
+                proj_tszh_desc: "Ecosystem for HOA (Homeowners Association) managers. Automates fee collection, provides transparent statistics, and generates documents (e.g., water outage notices) in a few clicks.",
+                proj_skyping_desc: "Service uptime and status detector. Monitors Russian platforms and my own projects (SkyForge, HOA Desk, etc.). Transparent incident history and uptime stats.",
+                footer_text: "© 2024 Indie Developer. Built with clean code and enthusiasm. $0 investments."
+            }
+        };
+
+        let currentLang = 'ru';
+        try { currentLang = localStorage.getItem('portfolio_lang') || 'ru'; } catch (e) {}
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            try { localStorage.setItem('portfolio_lang', lang); } catch(e) {}
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            const ruBtn = document.getElementById('lang-ru');
+            const enBtn = document.getElementById('lang-en');
+            if (ruBtn && enBtn) {
+                ruBtn.className = lang === 'ru' ? 'active' : 'inactive';
+                enBtn.className = lang === 'en' ? 'active' : 'inactive';
+            }
+            document.documentElement.lang = lang;
+        }
+
+        function toggleLanguage() {
+            setLanguage(currentLang === 'ru' ? 'en' : 'ru');
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            setLanguage(currentLang);
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => el.classList.add('js-hidden'));
+
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.remove('js-hidden');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            fadeElements.forEach(el => observer.observe(el));
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if(target) target.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
